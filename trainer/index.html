@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, noimageindex">
+  <title>Crossing rehearsal · Sea State Explorer</title>
+  <!-- The log and plan stay in this browser. -->
+  <script>(function(){try{if((JSON.parse(localStorage.getItem('prefs')||'{}')||{}).theme==='light')document.documentElement.dataset.theme='light';}catch(e){}})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&text=%CA%BB&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="trainer.css?v=20261231155655">
+</head>
+<body>
+<main>
+  <header><span><a href="../practice.html">Practice</a> · <a href="../guide.html#trainer">Guide</a></span><button id="theme" type="button" class="quiet">Light theme</button></header>
+
+  <section id="home">
+    <h1>Crossing rehearsal</h1>
+    <p>Each session is 12 minutes: 2 to settle, 10 at sea with six prompts. While you settle, a tone rises as you breathe in and falls as you breathe out. Answer the prompts out loud. A trial: nobody has tested whether it helps.</p>
+    <div class="row" id="how" role="group" aria-label="What you see"><button type="button" data-v="line" class="quiet">Wave line</button><button type="button" data-v="helm" class="quiet">3D from the helm</button></div>
+    <div class="row" id="when" role="group" aria-label="Light" hidden><button type="button" data-v="day" class="quiet">Daylight</button><button type="button" data-v="dark" class="quiet">In the dark</button></div>
+    <p class="note" id="whennote" hidden>Sessions 1, 2, 3 and 5 set off in the dark and end at sunrise. In 4, night falls. Session 6 runs from before dawn until after dark. The sun and moon are today's, so some nights are blacker than others.</p>
+    <p class="note" id="hownote" hidden>Drag to look around. The islands are real and stand where they would on a clear day. Ten minutes stand for hours, so they go by faster than they would. Land photo: Sentinel-2 cloudless 2024 by EOX (contains modified Copernicus Sentinel data 2024), CC BY-NC-SA 4.0. <a href="../guide.html#land">How it works</a>. If the moving horizon makes you queasy, use Dark screen and keep listening.</p>
+    <ol id="ladder"></ol>
+    <details><summary>My plan (optional)</summary>
+      <p class="note">Your own answers. If filled in, they appear after the matching prompt. Your plan and log stay in this browser.</p><div id="plan"></div></details>
+    <details id="logbox"><summary>Log</summary><div id="log"></div></details>
+    <p class="note">Stop if you feel dizzy or panicky. Not for use while driving or on watch. Feeling calm here doesn't mean conditions are safe. The prompts are not advice, and the wind is made up, not a forecast.</p>
+  </section>
+
+  <section id="run" hidden>
+    <div class="bar"><span id="phase"></span><span id="clock"></span></div>
+    <div id="scene" hidden><canvas id="sea" aria-label="Moving 3D view from the helm. Drag to look around."></canvas></div>
+    <div id="stage"><div id="ring"></div><p id="breath"></p><div id="words"><p id="cue" aria-live="polite"></p><p id="answer" aria-live="polite"></p></div></div>
+    <canvas id="wave" aria-label="The sea passing the boat over the last 40 seconds"></canvas>
+    <p class="note" id="seanow"></p>
+    <label class="sl"><span>Volume</span><input id="vol" type="range" min="0" max="1" step="0.05" value="0.5"></label>
+    <div class="row"><button id="pause" type="button">Pause</button><button id="ease" type="button" class="quiet">Ease the sea</button><button id="voice" type="button" class="quiet" aria-pressed="true">Voice on</button><button id="dim" type="button" class="quiet">Dark screen</button><button id="stop" type="button" class="quiet">Stop</button><button id="tone" type="button" class="quiet" aria-pressed="true">Breath tone on</button></div>
+    <div class="row" id="mix" role="group" aria-label="What you hear"></div>
+  </section>
+
+  <section id="done" hidden>
+    <h1 id="d-sum"></h1>
+    <label class="tx">Note (optional)<textarea id="note" rows="3"></textarea></label>
+    <div class="row"><button id="save" type="button">Save</button><button id="discard" type="button" class="quiet">Don't save</button></div>
+  </section>
+</main>
+<div id="black" hidden><span>Tap to show the screen</span></div>
+<script type="module" src="trainer.js?v=20261231155655"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, noimageindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Practice · Sea State Explorer</title>
+  <meta name="description" content="Things to practise or keep aboard: reading the sea, rehearsing a channel crossing, breathing in the sound of the sea, a trial of moving lights, and a seasickness card.">
+  <script>(function(){try{var p=JSON.parse(localStorage.getItem('prefs')||'{}')||{};if(p.theme==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="explorer.css?v=20261231155655">
+</head>
+<body>
+<nav class="site" aria-label="Pages"><a href="index.html">Map</a><a href="channel.html">ʻAlenuihāhā</a><a href="northwest.html" title="Pacific Northwest">PNW</a><a href="seas.html">Real seas</a><a href="build.html">Builder</a><a href="lessons.html">Lessons</a><a href="practice.html" aria-current=page>Practice</a><a href="guide.html">Guide</a></nav>
+<header>
+  <h1>Practice</h1>
+  <div class="set"><button id="theme" type="button">Light theme</button></div>
+</header>
+<main class="practice">
+  <article><h2><a href="read.html">Read the Sea</a></h2>
+    <p>Judge wave height, period and wind by eye from a moving sea, then see the true numbers.</p>
+    <p class="note">A few minutes a sea, as often as you like.</p></article>
+  <article><h2><a href="trainer/index.html">Crossing rehearsal</a> <span class="tag">Trial</span></h2>
+    <p>Six sessions across the ʻAlenuihāhā Channel and back, by sound, a wave line or a 3D view from the helm. Short prompts ask what you would do, and you answer out loud. Nobody has tested whether it helps.</p>
+    <p class="note">12 minutes each. Stop if you feel dizzy or panicky.</p></article>
+  <article><h2><a href="steady.html">Steady</a> <span class="tag">Trial</span></h2>
+    <p>Breathing in the sound of the sea, the wind and the rigging, with a tone to follow. Pick 3 to 30 minutes and save the audio. Nobody has tested whether it helps.</p>
+    <p class="note">Start with 10 minutes. Stop if it makes you feel worse.</p></article>
+  <article><h2><a href="lights.html">Moving Lights</a> <span class="tag">Trial</span></h2>
+    <p>Soft lights drift across a dark screen and your eyes follow. Adapted from clinics that treat bad seasickness. Nobody has tested whether this version helps.</p>
+    <p class="note">Ten short sessions, one a day. Not for anyone who has had a seizure: read the warnings on the page first.</p></article>
+  <article><h2><a href="rules.html">Rules of thumb</a></h2>
+    <p>The guide on one page, for your phone or printer: wind from the water, big and steep waves, squalls, night, and what to ask before you leave.</p>
+    <p class="note">Open it once on your phone before you sail. After that it opens with no signal. Printed, it has lines to fill in for your boat.</p></article>
+  <article><h2><a href="aboard.html">Seasick aboard</a></h2>
+    <p>One page for your phone or printer: what to do first, and a breathing sound you can follow with your eyes on the horizon.</p>
+    <p class="note">Open it once on your phone before you sail. After that it opens with no signal.</p></article>
+  <p class="note">The reasons and the studies behind these are in the Guide: <a href="guide.html#trainer">practice</a> and <a href="guide.html#motion">seasickness</a>. None of this is medical advice.</p>
+</main>
+<script>(function(){var r=document.documentElement,b=document.getElementById('theme'),t=function(){b.textContent=r.getAttribute('data-theme')==='light'?'Dark theme':'Light theme';};t();b.onclick=function(){var v=r.getAttribute('data-theme')==='light'?'dark':'light';r.setAttribute('data-theme',v);t();try{var p=JSON.parse(localStorage.getItem('prefs')||'{}')||{};p.theme=v;localStorage.setItem('prefs',JSON.stringify(p));}catch(e){}};})();</script>
+</body>
+</html>

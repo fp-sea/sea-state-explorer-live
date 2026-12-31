@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, noimageindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lessons · Sea State Explorer</title>
+  <meta name="description" content="Ten short interactive lessons about ocean waves, from one wave to wind, swell, currents, shoals and chance.">
+  <script>(function(){try{var p=JSON.parse(localStorage.getItem('prefs')||'{}')||{};if(p.theme==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="explorer.css?v=20261231155655">
+</head>
+<body>
+<nav class="site" aria-label="Pages"><a href="index.html">Map</a><a href="channel.html">ʻAlenuihāhā</a><a href="northwest.html" title="Pacific Northwest">PNW</a><a href="seas.html">Real seas</a><a href="build.html">Builder</a><a href="lessons.html" aria-current=page>Lessons</a><a href="practice.html">Practice</a><a href="guide.html">Guide</a></nav>
+<header>
+  <h1>Lessons</h1>
+  <div class="set"><button id="still" type="button">Pause motion</button><button id="units" type="button">Show metres</button><button id="theme" type="button">Light theme</button></div>
+</header>
+<main class="lessons">
+  <p>Ten short experiments, from one wave to the odds of a big one. Guess first, then move the sliders. The <a href="guide.html">guide</a> has the full story behind each.</p>
+  <nav class="steps" aria-label="Lessons">
+    <div><b>Start here</b><ol start="1"><li><a href="#one">One wave</a></li><li><a href="#two">Waves add up</a></li><li><a href="#steep">Steepness</a></li></ol></div>
+    <div><b>Reading a real sea</b><ol start="4"><li><a href="#count">Significant height</a></li><li><a href="#energy">Energy by period</a></li><li><a href="#wind">Wind builds a sea</a></li><li><a href="#swell">Swell on its way</a></li></ol></div>
+    <div><b>Going deeper</b><ol start="8"><li><a href="#current">Wind against current</a></li><li><a href="#shoal">Into shallow water</a></li><li><a href="#luck">The same sea, many times</a></li></ol></div>
+  </nav>
+  <h2 class="level">Start here</h2><p class="note">No math. One idea each.</p>
+  <article id="one"><h3>1. One wave</h3>
+    <p class="ask">What moves when a wave goes by?</p>
+    <div class="lab" data-lab="one" data-about="A wave crossing the screen, with a yellow marker circling at one spot and an orange marker running with a crest"></div>
+    <p><b>Try:</b> Follow the yellow dot, then the orange one. Then change the period, and after that the height.</p>
+    <details><summary>Double the period. How much longer is the wave, and how much faster?</summary><p>Four times as long and twice as fast. Try 6 and 12 seconds.</p></details>
+    <p><b>Take away:</b> The shape travels; the water mostly goes round and stays. Period sets length and speed. Height changes neither.</p>
+    <p class="note"><b>Simplified:</b> Water depth is ignored and heights are drawn about eight times too tall.</p>
+    <p class="note"><b>Read more:</b> <a href="guide.html#period">in the guide</a> · <a href="guide.html#ref-bowditch-2024">Bowditch, articles 3802 to 3803</a> · <a href="guide.html#ref-salmon-waves">Salmon, chapter 1</a></p>
+    <a class="btn" href="build.html#2,60;1,6,60,25,1;1,12,60,25,1">Two waves of different periods in 3D</a></article>
+  <article id="two"><h3>2. Waves add up</h3>
+    <p class="ask">Why do big waves come in sets?</p>
+    <div class="lab" data-lab="two" data-about="Three lines over five minutes: the first wave, the second wave, and the two added together"></div>
+    <p><b>Try:</b> Set the periods one second apart, then three apart. Dashed lines mark each set.</p>
+    <details><summary>Is every seventh wave the biggest?</summary><p>No. The wait depends on the mix of periods, and a real sea has hundreds, so sets come at uneven times.</p></details>
+    <p><b>Take away:</b> When crests line up you get a set; when crest meets trough you get a lull. The closer the periods, the longer you wait between sets.</p>
+    <p class="note"><b>Simplified:</b> Two perfectly steady waves. Real sets are ragged.</p>
+    <p class="note"><b>Read more:</b> <a href="guide.html#sets">in the guide</a> · <a href="guide.html#ref-wmo-702">WMO guide, sections 1.3.1 to 1.3.2</a> · <a href="guide.html#ref-bom-waves">Bureau of Meteorology</a></p>
+    <a class="btn" href="build.html#2,60;1.2,12,60,25,1;1.2,13,60,25,1">These sets in 3D</a></article>
+  <article id="steep"><h3>3. Steepness</h3>
+    <p class="ask">Why is 8 ft easy one day and nasty the next?</p>
+    <div class="lab" data-lab="steep" data-about="One whole wave drawn to true shape, with a dashed outline of the steepest wave possible"></div>
+    <p><b>Try:</b> Hold the height still and shorten the period. Watch the slope, not the height.</p>
+    <details><summary>Which is steeper: 6 ft at 6 seconds, or 12 ft at 10 seconds?</summary><p>6 ft at 6 seconds: about 1 in 31, against 1 in 43.</p></details>
+    <p><b>Take away:</b> Read height and period together. The same height at half the period is four times as steep.</p>
+    <p class="note"><b>Simplified:</b> The shape is a smooth curve. Real steep waves have sharper crests.</p>
+    <p class="note"><b>Read more:</b> <a href="guide.html#steep">in the guide</a> · <a href="guide.html#ref-nws-eureka">NWS Eureka</a> · <a href="guide.html#ref-usace-cem-ii-1">Coastal Engineering Manual</a></p>
+    <a class="btn" href="build.html#3,60;2,14,60,20,0;2,5,60,30,0">Same height, long and short, in 3D</a></article>
+  <h2 class="level">Reading a real sea</h2><p class="note">What the numbers in a forecast mean.</p>
+  <article id="count"><h3>4. Significant height</h3>
+    <p class="ask">The forecast says 6 ft. What will I meet?</p>
+    <div class="lab" data-lab="count" data-about="Four minutes of water height around the highest wave, with a band as tall as the significant height"></div>
+    <p><b>Try:</b> Press “Another 3 hours” a few times. The forecast stays the same. What changes?</p>
+    <details><summary>How many waves in 100 are higher than the significant height?</summary><p>About 14 in theory. This simulation gives a few less.</p></details>
+    <p><b>Take away:</b> Significant height describes the bigger waves, not the biggest. Most waves are lower, and the highest is often 1.6 to 2 times it.</p>
+    <p class="note"><b>Simplified:</b> Waves are added together and don't change each other, so rare giants are missing.</p>
+    <p class="note"><b>Read more:</b> <a href="guide.html#height">in the guide</a> · <a href="guide.html#ref-longuet-higgins-1952">Longuet-Higgins 1952</a> · <a href="guide.html#ref-bom-waves">Bureau of Meteorology</a> · <a href="guide.html#ref-sydney-hobart-2000">Coroner, 1998 Sydney to Hobart</a></p>
+    <a class="btn" href="index.html">See the counts for a live sea</a></article>
+  <article id="energy"><h3>5. Energy by period</h3>
+    <p class="ask">What does the energy graph show?</p>
+    <div class="lab" data-lab="energy" data-about="Bars for each second of wave period, colored by wind sea and swell, showing the share of the energy"></div>
+    <p><b>Try:</b> Set the swell to zero, then raise it. Watch a second hump grow, and the line below change its rhythm.</p>
+    <details><summary>6 ft of wind sea and 3 ft of swell: what share of the energy is swell?</summary><p>One fifth. Energy goes with height squared: 9 out of 36 + 9.</p></details>
+    <p><b>Take away:</b> Each bar is the share of all the wave energy carried at that period, and the bars add up to 100%. Left is short wind sea; right is long swell.</p>
+    <p class="note"><b>Simplified:</b> Standard shapes for each group. Real humps are rougher.</p>
+    <p class="note"><b>Read more:</b> <a href="guide.html#energy">in the guide</a> · <a href="guide.html#ref-wmo-702">WMO guide, section 1.3.7</a> · <a href="guide.html#ref-ndbc-windsea">NDBC on sea and swell</a></p>
+    <a class="btn" href="build.html#9,60;1.8,7,60,25,0;1.2,14,320,20,0">Two groups in 3D</a></article>
+  <article id="wind"><h3>6. Wind builds a sea</h3>
+    <p class="ask">The wind is up. How long until the sea is?</p>
+    <div class="lab" data-lab="wind" data-about="Significant height rising with hours of wind and levelling off, with a dot at the chosen hour"></div>
+    <p><b>Try:</b> Drag the hours up. Then cut the open water to 50 miles and try again.</p>
+    <details><summary>Wind goes from 20 to 40 kt for days. How much higher is the full-grown sea?</summary><p>Four times: it goes with the square of the wind.</p></details>
+    <p><b>Take away:</b> Three things limit a wind sea: strength, hours and distance. Whichever runs out first sets the size.</p>
+    <p class="note"><b>Simplified:</b> One steady wind over deep water, starting flat. A real sea can easily be a quarter higher or lower.</p>
+    <p class="note"><b>Read more:</b> <a href="guide.html#grow">in the guide</a> · <a href="guide.html#ref-hasselmann-1973-jonswap">JONSWAP 1973</a> · <a href="guide.html#ref-usace-cem-ii-2">Coastal Engineering Manual</a> · <a href="guide.html#ref-wmo-702">WMO guide, chapter 4</a></p>
+    <a class="btn" href="build.html#12.86,60,0,60,12,500">Watch a 25 kt wind build a sea</a></article>
+  <article id="swell"><h3>7. Swell on its way</h3>
+    <p class="ask">What can today's swell say about a far-off storm?</p>
+    <div class="lab" data-lab="swell" data-about="A curve of wave period against day of arrival; long periods come first"></div>
+    <p><b>Try:</b> Move the storm away and watch the gaps between the dots open.</p>
+    <details><summary>18-second swell arrives at noon. The period drops to 14 seconds a day later. How far away was the storm?</summary><p>About 2,300 miles. Set the slider there and check the gap.</p></details>
+    <p><b>Take away:</b> The longest waves arrive first, then the period drops day by day. The slower it drops, the farther away the storm was.</p>
+    <p class="note"><b>Simplified:</b> One short storm at one spot, with nothing in the way.</p>
+    <p class="note"><b>Read more:</b> <a href="guide.html#travel">in the guide</a> · <a href="guide.html#ref-wmo-702">WMO guide, sections 3.3 and 4.4</a> · <a href="guide.html#ref-ardhuin-orfila-2018">Ardhuin and Orfila 2018</a></p>
+    <a class="btn" href="index.html">Follow live swells back on the map</a></article>
+  <h2 class="level">Going deeper</h2><p class="note">Where seas turn dangerous, and what luck does.</p>
+  <article id="current"><h3>8. Wind against current</h3>
+    <p class="ask">Why does the same sea stand up in a tide?</p>
+    <div class="lab" data-lab="current" data-about="Two rows of waves: above in still water, below on a current"></div>
+    <p><b>Try:</b> Turn the current from with to against. Then do it again with a 12-second swell.</p>
+    <details><summary>6-second waves meet 2 kt against them. How much steeper do they get?</summary><p>About 73%: a third higher and a quarter shorter.</p></details>
+    <p><b>Take away:</b> Against a current, waves get shorter and higher at once. Short waves suffer most, and a strong enough current stops them dead.</p>
+    <p class="note"><b>Simplified:</b> The current is even. Real tide races also bend and focus waves, which can matter more.</p>
+    <p class="note"><b>Read more:</b> <a href="guide.html#current">in the guide</a> · <a href="guide.html#ref-rapizo-2016">Rapizo 2016</a> · <a href="guide.html#ref-chawla-kirby-1998">Chawla and Kirby 1998</a> · <a href="guide.html#ref-uscg-seamanship-2017">Coast Guard handbook, F.23</a></p>
+    <a class="btn" href="build.html#10,60,1.29,60;1.8,7,60,25,0">Wind against current in 3D</a></article>
+  <article id="shoal"><h3>9. Into shallow water</h3>
+    <p class="ask">How can a low swell break so heavily at an entrance?</p>
+    <div class="lab" data-lab="shoal" data-about="Waves running in over a sloping bottom, bunching up and breaking at the dashed line"></div>
+    <p><b>Try:</b> Compare a 14-second swell with 6-second chop of the same height.</p>
+    <details><summary>3 ft of 14-second swell offshore: how high is the breaker?</summary><p>About 5 ft, in 6 to 7 ft of water. Bigger waves in the set break farther out.</p></details>
+    <p><b>Take away:</b> In shallow water a wave slows, shortens and stands up. Long swell grows most and breaks in deeper water.</p>
+    <p class="note"><b>Simplified:</b> An even slope, straight on, no current. Points and ridges bend waves together and make them higher still. Real crests also peak up more at the end.</p>
+    <p class="note"><b>Read more:</b> <a href="guide.html#shallow">in the guide</a> · <a href="guide.html#ref-bowditch-2024">Bowditch, articles 3805 and 3815 to 3816</a> · <a href="guide.html#ref-uscg-seamanship-2017">Coast Guard handbook, chapter 5</a> · <a href="guide.html#ref-wmo-702">WMO guide, section 4.5</a> · <a href="guide.html#ref-salmon-waves">Salmon, chapters 1, 2 and 6</a></p>
+    </article>
+  <article id="luck"><h3>10. The same sea, many times</h3>
+    <p class="ask">How much of the biggest wave is luck?</p>
+    <div class="lab" data-lab="luck" data-about="A dot for the highest wave in each three-hour sea, and a line for the middle value so far"></div>
+    <p><b>Try:</b> Run 10 seas, then keep going. The dots stay scattered. The orange line settles.</p>
+    <details><summary>Would 1,000 more seas make the scatter smaller?</summary><p>No. They would pin down the middle and the odds. The luck itself never shrinks.</p></details>
+    <p><b>Take away:</b> This is a Monte Carlo simulation: repeat with fresh random numbers, then look at the spread. It shows luck within one forecast. It does not show whether the forecast is right.</p>
+    <p class="note"><b>Simplified:</b> Every sea has the same 2 m, 8-second mix; only the wave directions, periods and timing are redrawn. Its biggest waves come in about a tenth under the simple textbook figure, as measured storm waves do.</p>
+    <p class="note"><b>Read more:</b> <a href="guide.html#manyseas">in the guide</a> · <a href="guide.html#ref-lanl-monte-carlo">Los Alamos on Monte Carlo</a> · <a href="guide.html#ref-longuet-higgins-1952">Longuet-Higgins 1952</a> · <a href="guide.html#ref-nfcens">NOAA wave ensembles</a></p>
+    <a class="btn" href="channel.html#luck">Do it with a live forecast</a></article>
+  <p class="note">For learning only, not for deciding whether to go. Next, <a href="read.html">judge a sea by eye</a>, or read <a href="guide.html#sailors">what it means for sailors</a>.</p>
+</main>
+<script type="module" src="js/lessons.js?v=20261231155655"></script>
+</body>
+</html>

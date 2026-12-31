@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, noimageindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Read the Sea · Sea State Explorer</title>
+  <meta name="description" content="Judge wave height, period and wind from a moving sea, then see the true numbers.">
+  <script>(function(){try{var p=JSON.parse(localStorage.getItem('prefs')||'{}')||{};if(p.theme==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="explorer.css?v=20261231155655">
+</head>
+<body>
+<nav class="site" aria-label="Pages"><a href="index.html">Map</a><a href="channel.html">ʻAlenuihāhā</a><a href="northwest.html" title="Pacific Northwest">PNW</a><a href="seas.html">Real seas</a><a href="build.html">Builder</a><a href="lessons.html">Lessons</a><a href="practice.html" aria-current=true>Practice</a><a href="guide.html">Guide</a></nav>
+<header>
+  <h1>Read the Sea</h1>
+  <div class="set"><button id="units" type="button">Show metres</button><button id="theme" type="button">Light theme</button></div>
+</header>
+<main class="read">
+  <div class="seabox" id="seabox"><div class="scene"><canvas id="sea" aria-label="Moving 3D view of the sea with a buoy. Drag to look around."></canvas><p id="seamsg" class="msg" hidden></p></div>
+    <div class="over bottom"><div><button id="pause" type="button">Pause</button><button id="sound" type="button" aria-pressed="false">Sound</button><button id="wind" type="button">Face the wind</button></div></div></div>
+  <section aria-label="Your reading">
+    <p class="note">You float with the waves. The buoy's mast is <span id="mast"></span> tall.</p>
+    <h2>Height</h2>
+    <p>Raise your eye until the bigger crests just reach the horizon when you are down in a trough. Your eye height is then about the wave height.</p>
+    <label class="dial"><span>Eye</span><input id="eye" type="range" min="0.5" max="10" step="0.1" value="2"><output id="eyeo"></output></label>
+    <h2>Period</h2>
+    <p>Press each time the buoy tops a wave. Count every clear rise, not only the big ones, and skip the small bumps.</p>
+    <p class="tap"><button id="crest" type="button">Crest</button> <span id="crests" role="status"></span></p>
+    <h2>Wind</h2>
+    <p>Look at the whitecaps and streaks.</p>
+    <label class="dial"><span>Wind</span><input id="kt" type="range" min="0" max="45" step="1" value="12"><output id="kto"></output></label>
+    <p class="tap"><button id="check" type="button">Check my reading</button> <button id="next" type="button">Another sea</button></p>
+    <div id="answer" role="status"></div>
+    <p id="habit" class="note"></p>
+  </section>
+  <p class="note foot">The seas are rebuilt from buoy measurements. The method comes from guidance for ships' crews. <a class="inline" href="guide.html#read">How it works</a>. <b>For learning only.</b></p>
+</main>
+<script type="module" src="js/readsea.js?v=20261231155655"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+{
+"heart": {
+"s1": {
+"text": "Get comfortable. Eyes open or closed.",
+"secs": 3.15
+},
+"b1": {
+"text": "Breathe in as the tone rises. Breathe out as it falls.",
+"secs": 4.13
+},
+"bx": {
+"text": "In as the tone rises. Hold for four pulses. Out as it falls. Hold for four more.",
+"secs": 6.57
+},
+"sg": {
+"text": "Breathe in, then a little more on top. Then a long breath out.",
+"secs": 4.15
+},
+"bv": {
+"text": "Breathe with the guide on the screen.",
+"secs": 2.12
+},
+"in": {
+"text": "Breathe in.",
+"secs": 1.03
+},
+"sip": {
+"text": "A little more.",
+"secs": 1.08
+},
+"hold": {
+"text": "Hold.",
+"secs": 0.83
+},
+"out": {
+"text": "And out.",
+"secs": 1.01
+},
+"go": {
+"text": "Carry on. No more words until the end.",
+"secs": 2.79
+},
+"c2": {
+"text": "That's the end. Take your time.",
+"secs": 2.27
+}
+},
+"michael": {
+"s1": {
+"text": "Get comfortable. Eyes open or closed.",
+"secs": 3.45
+},
+"b1": {
+"text": "Breathe in as the tone rises. Breathe out as it falls.",
+"secs": 4.73
+},
+"bx": {
+"text": "In as the tone rises. Hold for four pulses. Out as it falls. Hold for four more.",
+"secs": 7.02
+},
+"sg": {
+"text": "Breathe in, then a little more on top. Then a long breath out.",
+"secs": 4.67
+},
+"bv": {
+"text": "Breathe with the guide on the screen.",
+"secs": 2.38
+},
+"in": {
+"text": "Breathe in.",
+"secs": 1.11
+},
+"sip": {
+"text": "A little more.",
+"secs": 1.31
+},
+"hold": {
+"text": "Hold.",
+"secs": 0.94
+},
+"out": {
+"text": "And out.",
+"secs": 1.05
+},
+"go": {
+"text": "Carry on. No more words until the end.",
+"secs": 2.98
+},
+"c2": {
+"text": "That's the end. Take your time.",
+"secs": 2.37
+}
+}
+}

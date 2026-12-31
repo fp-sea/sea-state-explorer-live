@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, noimageindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Real Seas · Sea State Explorer</title>
+  <meta name="description" content="Photos from NOAA buoys beside a 3D sea built from the waves they measured.">
+  <script>(function(){try{var p=JSON.parse(localStorage.getItem('prefs')||'{}')||{};if(p.theme==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="explorer.css?v=20261231155655">
+</head>
+<body>
+<nav class="site" aria-label="Pages"><a href="index.html">Map</a><a href="channel.html">ʻAlenuihāhā</a><a href="northwest.html" title="Pacific Northwest">PNW</a><a href="seas.html" aria-current=page>Real seas</a><a href="build.html">Builder</a><a href="lessons.html">Lessons</a><a href="practice.html">Practice</a><a href="guide.html">Guide</a></nav>
+<header>
+  <h1>Real Seas</h1>
+  <div class="set"><button id="units" type="button">Show metres</button><button id="theme" type="button">Light theme</button></div>
+</header>
+<main class="seas">
+  <section aria-label="Saved real seas">
+    <p class="lead">Seas photographed by NOAA buoys. Pick one below. Beside each photo is our 3D sea, built from the waves that buoy measured. Drag either one and both turn.</p>
+    <div class="sift"><label>Order <select id="order"><option value="height">Lowest waves first</option><option value="wind">Lightest wind first</option><option value="newest">Newest first</option></select></label> <label>Where <select id="ocean"><option value="all">All oceans</option><option value="p">Pacific</option><option value="a">Atlantic, Gulf and Caribbean</option></select></label></div>
+    <div id="cases" class="photostrip" role="group" aria-label="Choose a sea"></div>
+    <div class="flip"><h2 id="title"></h2><span id="nth" class="note"></span><button id="prev" type="button">Previous</button><button id="next" type="button">Next</button></div><p id="sub" class="note"></p>
+    <div class="pair">
+      <figure><div id="photo" class="photo" role="img" tabindex="0"></div><figcaption id="photocap"></figcaption></figure>
+      <div><div class="seabox" id="seabox"><div class="scene"><canvas id="sea" aria-label="Moving 3D view of the sea. Drag to look around."></canvas><span id="look"></span><p id="seamsg" class="msg" hidden></p></div>
+      <div class="over top"><div class="seg" id="views" role="group" aria-label="View"><button data-v="helm" type="button">On deck</button><button data-v="deck" type="button">Near the water</button><button data-v="mast" type="button">Mast height</button><button data-v="above" type="button">Above</button></div>
+        <div class="seg" id="lights" role="group" aria-label="Light"><button data-v="day" type="button">Day</button><button data-v="grey" type="button">Overcast</button><button data-v="dusk" type="button">Dusk</button><button data-v="night" type="button" title="The real stars and moon there, for that night">Night</button></div><button id="names" type="button" aria-pressed="false" title="Names of stars, planets and constellations" hidden>Sky names</button></div>
+      <div class="over bottom"><div><button id="wind" type="button">Face the wind</button><button id="pause" type="button">Pause</button><button id="sound" type="button" aria-pressed="false">Sound</button><button id="life" type="button" aria-pressed="false" hidden>Life size</button><button id="full" type="button">Full screen</button></div></div>
+      <div id="soundbox" role="group" aria-label="What you hear" hidden><label id="volbox">Volume <input id="vol" type="range" min="0" max="1" step="0.05"></label></div></div></div>
+    </div>
+    <div class="steer"><label class="pick">Boat <select id="yacht"></select></label>
+      <div id="steer"><label class="dial"><span>Course</span><input id="course" type="range" min="0" max="355" step="5"><output id="courseo"></output></label><p class="note" id="boatnote"></p></div></div>
+    <details class="fold" id="boatmore"><summary>How she meets the waves</summary><p class="note" id="boatnote2"></p></details>
+    <details class="fold" id="soundnote" hidden><summary>What you hear</summary><p class="note"><b>Waves:</b> swell is a low surge, wind waves a wash, and crests break as they turn white. <b>Wind:</b> what you would feel aboard. <b>Boat and rig:</b> water along the hull, the bow meeting waves, wind humming in the wires. <b>Sails:</b> they shake at times: close to the wind, dead downwind, rolling in light air, or in strong gusts. The noise is made up, the timing comes from the sea on screen. Rougher seas are louder, so start low. <b>Headphones</b> places each sound around you and turns it as you look round. <a class="inline" href="guide.html#sound">How it works</a></p></details>
+    <div class="told">
+      <div><h3>How it came about</h3><p id="why"></p><h3>What to look for</h3><p id="see"></p><p id="lined" class="note"></p>
+        <p><a class="btn" id="apart" href="build.html">Take this sea apart</a></p></div>
+      <div><dl id="facts"></dl><h3>Waves in it</h3><ul id="groups"></ul></div>
+      <figure><figcaption>Where the waves come from. Longer waves sit nearer the middle.</figcaption><div class="rosebox"><canvas id="rose" role="img" aria-label="Wave energy by direction and period"></canvas><div id="rtip" class="tip" hidden></div></div></figure>
+    </div>
+  </section>
+  <section aria-label="Test your eye" class="card test">
+    <h2>Test your eye</h2>
+    <p>A photo from a buoy that is reporting now. How high are the waves, and how strong is the wind? Then see what the buoy measured.</p>
+    <button id="go" type="button">Show me a sea</button> <a class="btn" href="read.html">Try it on a moving sea</a>
+    <div id="quiz" hidden>
+      <div class="strip cut" id="quizstrip" tabindex="0" role="group" aria-label="Six photos around the buoy"><img id="quizshot" alt="Six photos of the sea, all the way round a buoy"></div>
+      <label class="dial"><span>Height</span><input id="gh" type="range" min="0" max="12" step="0.1" value="2"><output id="gho"></output></label>
+      <label class="dial"><span>Wind</span><input id="gw" type="range" min="0" max="50" step="1" value="12"><output id="gwo"></output></label>
+      <p><button id="check" type="button">What did the buoy measure?</button></p>
+    </div>
+    <p id="answer" role="status"></p>
+    <p class="note">Height is the significant height: about the average of the highest third. Expect to do better with wind than with height. A buoy's camera rides up and down with the waves, which hides how big they are.</p>
+  </section>
+  <section aria-label="Buoy cameras now">
+    <h2>The Pacific now</h2>
+    <p class="note">Every Pacific buoy with cameras where it is light, with its latest readings. About 5 MB of photos. These are as taken, so the horizon tilts with the buoy.</p>
+    <button id="now" type="button">Show the buoys now</button><p id="nowmsg" class="note" role="status"></p>
+    <div id="cards" class="cards"></div>
+  </section>
+  <p class="note">Photos and readings: NOAA National Data Buoy Center; live readings through the IOOS sensor server. The 3D sea has the measured heights, periods and directions, but not the same individual waves: a buoy can't record those for the water around it. Sky, light and foam are for looks. <a class="inline" href="guide.html#photos">How the photos were used</a>. <b>For learning only.</b></p>
+</main>
+<script type="module" src="js/seas.js?v=20261231155655"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, noimageindex">
+  <title>Moving Lights · Sea State Explorer</title>
+  <meta name="description" content="A trial: short daily sessions of slowly drifting lights, adapted from seasickness clinics.">
+  <script>(function(){try{var p=JSON.parse(localStorage.getItem('prefs')||'{}')||{};if(p.theme==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="explorer.css?v=20261231155655">
+</head>
+<body>
+<nav class="site" aria-label="Pages"><a href="index.html">Map</a><a href="channel.html">ʻAlenuihāhā</a><a href="northwest.html" title="Pacific Northwest">PNW</a><a href="seas.html">Real seas</a><a href="build.html">Builder</a><a href="lessons.html">Lessons</a><a href="practice.html" aria-current=true>Practice</a><a href="guide.html">Guide</a></nav>
+<header>
+  <h1>Moving Lights</h1>
+  <div class="set"><button id="theme" type="button">Light theme</button></div>
+</header>
+<main class="lit">
+  <p><b>A trial, not a proven treatment.</b> Clinics use drifting lights to help people who get badly seasick. This is a short home version. We found no test of whether a screen at home helps on a boat. <a href="guide.html#patterns">What the studies found</a>.</p>
+  <div class="warn"><b>Don't use this if you have:</b>
+    <ul><li>epilepsy, a past seizure, or a close relative with light-triggered seizures</li><li>migraine, or an inner ear, balance or neck problem, unless a doctor or therapist agrees</li></ul>
+    <p id="less" hidden><b>Your device is set to reduce motion.</b> This page is nothing but motion.</p></div>
+  <section id="setup" aria-label="Session">
+    <h2 id="step"></h2><p id="about"></p>
+    <ol><li>Sit down in a dim room, facing the middle of the screen. Set your distance from it below.</li><li>Look through the lights and let your eyes drift with them.</li><li>Stop at the first hint of queasiness. Tap anywhere or press any key.</li></ol>
+    <label class="dial"><span>Distance</span><input id="away" type="range" min="20" max="80" step="5"><output id="awayo"></output></label>
+    <p class="note" id="fills"></p>
+    <label class="ok"><input id="well" type="checkbox"> None of that rules me out. I'm an adult, I feel well, and I won't be driving or on the water in the next two hours.</label>
+    <p class="tap"><button id="start" type="button">Start</button><button id="preview" type="button">Try 15 seconds</button> <span id="today" role="status"></span></p>
+  </section>
+  <section id="asked" aria-label="How you feel" hidden><h2 id="felt" tabindex="-1">How do you feel?</h2><p id="secs"></p><p class="tap" id="feel"><button type="button" data-v="0">Fine</button><button type="button" data-v="1">A little off</button><button type="button" data-v="2">Queasy</button></p></section>
+  <p id="told" role="status"></p>
+  <section id="logbox" aria-label="Your sessions" hidden><h2>Your sessions</h2><div class="wrap"><table><thead><tr><th>Day</th><th>Session</th><th>Time</th><th>Felt</th></tr></thead><tbody id="log"></tbody></table></div>
+    <p class="tap"><button id="copy" type="button">Copy</button><button id="clear" type="button">Delete all</button> <span id="copied" role="status"></span></p><p class="note">Kept on this device only.</p></section>
+</main>
+<div id="stage" tabindex="-1" role="application" aria-label="Moving lights. Press any key to stop." hidden><canvas id="lights"></canvas><p id="cue"></p></div>
+<script type="module" src="js/lightspage.js?v=20261231155655"></script>
+</body>
+</html>

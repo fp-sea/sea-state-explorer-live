@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, noimageindex">
+  <title>Steady · Sea State Explorer</title>
+  <meta name="description" content="A trial: 3 to 30 minutes of breathing in the sound of the sea, the wind and the rigging.">
+  <script>(function(){try{var p=JSON.parse(localStorage.getItem('prefs')||'{}')||{};if(p.theme==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="explorer.css?v=20261231155655">
+</head>
+<body>
+<nav class="site" aria-label="Pages"><a href="index.html">Map</a><a href="channel.html">ʻAlenuihāhā</a><a href="northwest.html" title="Pacific Northwest">PNW</a><a href="seas.html">Real seas</a><a href="build.html">Builder</a><a href="lessons.html">Lessons</a><a href="practice.html" aria-current=true>Practice</a><a href="guide.html">Guide</a></nav>
+<header>
+  <h1>Steady <span class="tag">Trial</span></h1>
+  <div class="set"><button id="theme" type="button">Light theme</button></div>
+</header>
+<main class="steady">
+  <p>Breathing in the sound of the sea: the swell, the wind, the rigging. <b>Breathe in as the tone rises, and out as it falls.</b> A voice starts you off, then goes quiet. The wind gets up, and you keep breathing.</p>
+  <div class="warn"><p><b>If it makes you feel worse, stop.</b> That happens to some people. Ask a professional first if you have panic attacks, trauma, psychosis, or serious heart or lung disease.</p>
+    <p>Not while driving, in the water or on watch. Aboard, make sure someone else has the boat and can reach you. Keep the volume comfortable. Feeling steady here doesn't mean conditions are safe.</p></div>
+  <section id="set">
+    <label class="sl"><span>Length: <output id="mins-out"></output></span><input id="mins" type="range" min="3" max="30" step="1" value="10"></label>
+    <p class="note" id="shape"></p>
+    <div class="pick" role="group" aria-label="Breathing"><span>Breathing</span><span id="rate"></span></div>
+    <p class="note" id="holds" aria-live="polite"></p>
+    <div class="pick" role="group" aria-label="Tone"><span>Tone</span><span id="tone"></span></div>
+    <div class="pick" role="group" aria-label="On screen"><span>On screen</span><span id="guide"></span></div>
+    <div class="pick" role="group" aria-label="Gusts up to"><span>Gusts up to</span><span id="topwind"></span></div>
+    <div class="pick" role="group" aria-label="Voice"><span>Voice</span><span id="who"></span></div>
+    <div class="pick"><span>Listening on</span><span id="ears"></span></div>
+    <p class="tap"><button id="make" type="button" disabled>Getting ready…</button></p>
+    <p id="oops" role="alert"></p>
+  </section>
+  <section id="play" hidden>
+    <div class="breath"><svg id="ring" viewBox="-70 -66 140 132" aria-hidden="true"><circle r="60"/><circle id="disc" r="22"/></svg><svg id="ride" viewBox="0 0 300 100" aria-hidden="true" style="display:none"><polyline id="line-ahead"/><circle id="float" cx="90" cy="82" r="7"/></svg><svg id="box" viewBox="-45 -26 190 152" aria-hidden="true" style="display:none"><line x1="0" y1="100" x2="0" y2="0"/><line x1="0" y1="0" x2="100" y2="0"/><line x1="100" y1="0" x2="100" y2="100"/><line x1="100" y1="100" x2="0" y2="100"/><text x="-9" y="54" text-anchor="end">In</text><text x="50" y="-10" text-anchor="middle">Hold</text><text x="109" y="54">Out</text><text x="50" y="121" text-anchor="middle">Hold</text><circle id="dot" cx="0" cy="100" r="6"/></svg><p id="leg" aria-live="off"></p></div>
+    <p id="line" aria-live="off"></p>
+    <p class="note" id="now"></p>
+    <audio id="player" controls></audio>
+    <p class="tap"><a id="keep" class="btn">Save the audio</a><button id="back" type="button">Change it</button></p>
+  </section>
+  <details><summary>How to use it, and what's known</summary>
+    <p>Start with 10 minutes and gusts to 16 kt. Pick whichever breathing feels easiest: no pace has clearly been shown to be best. Breathe gently: big slow breaths can make you lightheaded. If that happens, go back to normal breathing. A little most days is probably better than one long session, but nobody has tested this.</p>
+    <p>The soft tone is clear for the first breaths, then drops back. The circle or wave on screen keeps the same time, so you can follow by ear, by eye or both. Aboard, listen with your eyes closed or on the horizon: looking at a screen can make seasickness worse.</p>
+    <p>In one trial, 10 minutes of guided breathing practice worked as well as 20 for paying attention, but lowered anxiety no more than listening to an article about trees. Slow breathing lowers stress a little in most trials, but in the largest careful one it did no better than breathing at a normal pace. This exact session hasn't been tested. <a href="guide.html#trainer">More in the guide</a>.</p>
+    <p>No trained person has reviewed this. The voice is computer-made.</p></details>
+</main>
+<script type="module" src="js/steadypage.js?v=20261231155655"></script>
+</body>
+</html>

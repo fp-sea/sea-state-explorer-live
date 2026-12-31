@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, noimageindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A one-page card for seasickness aboard, with a breathing sound you can follow with your eyes on the horizon.">
+  <title>Seasick Aboard · Sea State Explorer</title>
+  <script>(function(){try{if((JSON.parse(localStorage.getItem('prefs')||'{}')||{}).theme==='light')document.documentElement.dataset.theme='light';}catch(e){}})();</script>
+  <!-- One file, no outside fonts or scripts: it has to open with no signal. aboard-sw.js keeps a copy on the phone. -->
+  <style>
+    :root { --paper: #EFF2F2; --ink: #132A32; --soft: #4C626B; --sea: #0B6C79; --line: #D3DBDE; --onsea: #fff; }
+    :root[data-theme="dark"] { --paper: #0b1a20; --ink: #d6e4e7; --soft: #92abb2; --sea: #3db2c1; --line: #2b424a; --onsea: #06191e; color-scheme: dark; }
+    * { box-sizing: border-box; } body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.5 system-ui, sans-serif; }
+    main { max-width: 620px; margin: 0 auto; padding: 16px 18px 48px; } a { color: var(--sea); }
+    h1 { font-size: 28px; line-height: 1.2; margin: 14px 0 4px; } h2 { font-size: 20px; margin: 28px 0 6px; } p { margin: 6px 0; }
+    ol { padding-left: 26px; margin: 12px 0; } li { margin: 10px 0; } .note { color: var(--soft); font-size: 15px; }
+    .row { display: flex; gap: 10px; margin: 14px 0; } button { flex: 1; min-height: 60px; font: 600 18px system-ui, sans-serif; border-radius: 10px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
+    button small { display: block; font-weight: 400; font-size: 14.5px; } button[aria-pressed="true"] { background: var(--sea); color: var(--onsea); border-color: var(--sea); }
+    :is(a, button):focus-visible { outline: 2px solid var(--sea); outline-offset: 2px; }
+    @media print { :root, :root[data-theme="dark"] { --paper: #fff; --ink: #000; --soft: #333; color-scheme: light; } .screen { display: none; } body { font-size: 14px; } main { padding: 0; } }
+  </style>
+</head>
+<body>
+<main>
+  <p class="screen"><a href="guide.html#motion">Guide</a></p>
+  <h1>Seasick aboard</h1>
+  <ol>
+    <li><b>Tell someone early,</b> at the first yawns, warmth or cold sweat.</li>
+    <li><b>Look at the horizon</b> from the open deck, if it's safe to be there. Stop reading and stop using screens.</li>
+    <li><b>Breathe evenly.</b> Start as soon as you feel queasy.</li>
+    <li><b>Get air on your face.</b> Play music you really like.</li>
+    <li><b>No horizon?</b> Lie down and shut your eyes.</li>
+    <li><b>Drink water.</b> Skip alcohol and nicotine.</li>
+  </ol>
+  <section class="screen">
+    <h2>Breathing sound</h2>
+    <p>Rising means in, falling means out. Start it, put the phone away and look at the horizon.</p>
+    <div class="row" role="group" aria-label="Breathing sound">
+      <button type="button" data-in="4" data-out="6" aria-pressed="false">Slow<small>6 breaths a minute</small></button>
+      <button type="button" data-in="2" data-out="3" aria-pressed="false">Steady<small>12 breaths a minute</small></button>
+    </div>
+    <p class="note" id="say" aria-live="polite">If Slow is an effort, use Steady. If you feel dizzy, stop and breathe normally.</p>
+  </section>
+  <h2>Before you leave</h2>
+  <ul>
+    <li><b>Medicine works best taken before the motion starts.</b> Ask a doctor or pharmacist which one, and try it ashore first: many cause drowsiness.</li>
+    <li>Sleep well the night before.</li>
+    <li>Getting used to the motion works better than anything else, but it takes time.</li>
+  </ul>
+  <h2>Get medical advice</h2>
+  <p>If someone can't keep water down, is confused, or faints. Don't put it down to seasickness.</p>
+  <p class="note">Mostly from <a href="https://wwwnc.cdc.gov/travel/page/motion-sickness">CDC's motion sickness advice</a> and small trials listed in the guide. The breathing trials found modest help. Telling someone early, trying medicine ashore and the last section are our common-sense additions. This is not medical advice.</p>
+  <p class="note screen" id="kept">To use it with no signal: add this page to your home screen, open it from there once, then test it in airplane mode. Printing it works too.</p>
+</main>
+<script>
+  // Breath-like noise as one minute of ordinary audio in a loop, so a phone can keep playing it with the screen locked. For guidance only.
+  const RATE = 16000, made = {}, player = new Audio(); player.loop = true; let on = null;
+  function minute(tin, tout) {
+    const n = RATE * 60, T = tin + tout, w = new DataView(new ArrayBuffer(44 + 2 * n)), str = (o, s) => [...s].forEach((c, i) => w.setUint8(o + i, c.charCodeAt(0)));
+    str(0, "RIFF"); w.setUint32(4, 36 + 2 * n, true); str(8, "WAVEfmt "); w.setUint32(16, 16, true); w.setUint16(20, 1, true); w.setUint16(22, 1, true); w.setUint32(24, RATE, true); w.setUint32(28, 2 * RATE, true); w.setUint16(32, 2, true); w.setUint16(34, 16, true); str(36, "data"); w.setUint32(40, 2 * n, true);
+    let lo = 0, band = 0;
+    for (let i = 0; i < n; i++) {
+      const t = (i / RATE) % T, breathingIn = t < tin, u = breathingIn ? t / tin : (t - tin) / tout, pitch = breathingIn ? 300 * 3 ** u : 900 / 3 ** u, loud = Math.sin(Math.PI * u) ** .7 * (breathingIn ? .8 : 1), f = 2 * Math.sin(Math.PI * pitch / RATE);
+      lo += f * band; const hi = Math.random() * 2 - 1 - lo - .35 * band; band += f * hi; w.setInt16(44 + 2 * i, Math.max(-1, Math.min(1, band * loud * .55)) * 32000, true);
+    }
+    return URL.createObjectURL(new Blob([w], { type: "audio/wav" }));
+  }
+  const first = document.getElementById("say").textContent, buttons = [...document.querySelectorAll("[data-in]")];
+  const show = (b, text) => { on = b; for (const x of buttons) x.setAttribute("aria-pressed", x === b); document.getElementById("say").textContent = text; };
+  for (const b of buttons) b.onclick = async () => {
+    if (on === b) { player.pause(); show(null, first); return; }
+    const { in: i, out: o } = b.dataset; player.src = made[i] ||= minute(+i, +o);
+    try { await player.play(); show(b, `Playing: in for ${i} seconds, out for ${o}. Tap again to stop.`); } catch { show(null, "This browser wouldn't play the sound. Count instead: in for 4, out for 6."); }
+  };
+  player.onpause = () => { if (on) show(null, first); };
+  const noCopy = () => { document.getElementById("kept").textContent = "No copy is saved on this device, so this page needs a signal. Try another browser, or print it."; };
+  if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("aboard-sw.js").then(() => navigator.serviceWorker.ready).then(() => { document.getElementById("kept").textContent = "A copy is now kept on this device. Add this page to your home screen, open it from there once, then test it in airplane mode. Printing it works too."; }).catch(noCopy); else noCopy();
+</script>
+</body>
+</html>

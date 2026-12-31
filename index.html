@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, noimageindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sea State Explorer</title>
+  <meta name="description" content="Pick a place in the Pacific and see the sea NOAA's wave model has there.">
+  <script>(function(){try{var p=JSON.parse(localStorage.getItem('prefs')||'{}')||{};if(p.theme==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="explorer.css?v=20261231155655">
+</head>
+<body>
+<nav class="site" aria-label="Pages"><a href="index.html" aria-current=page>Map</a><a href="channel.html">ʻAlenuihāhā</a><a href="northwest.html" title="Pacific Northwest">PNW</a><a href="seas.html">Real seas</a><a href="build.html">Builder</a><a href="lessons.html">Lessons</a><a href="practice.html">Practice</a><a href="guide.html">Guide</a></nav>
+<header>
+  <h1>Sea State Explorer</h1>
+  <div class="set"><button id="units" type="button">Show metres</button><button id="theme" type="button">Light theme</button></div>
+</header>
+<main>
+  <section class="mapside" aria-label="Pacific wave map">
+    <div class="mapbox"><canvas id="map" tabindex="0" role="img" aria-label="Map of wave height across the Pacific. Use the place list below to choose without the map."></canvas><canvas id="flow" aria-hidden="true" hidden></canvas>
+      <div class="zoom"><button id="zin" type="button" aria-label="Zoom in">+</button><button id="zout" type="button" aria-label="Zoom out">−</button></div>
+      <div id="tip" class="tip" hidden></div><p id="mapmsg" class="msg" role="status">Loading today's waves from NOAA…</p></div>
+    <p class="note" id="herenote" role="status" hidden></p>
+    <div class="pick"><label for="layer">Show</label><select id="layer"><option value="height">Height</option><option value="period">Period</option><option value="energy">Energy</option><option value="age">Wave age</option></select><label class="check"><input id="travel" type="checkbox" checked> Wave travel</label></div>
+    <div class="legend"><span id="lname">Wave height</span><canvas id="ramp" height="10" aria-hidden="true"></canvas><div id="ticks"></div></div>
+    <p class="note" id="lnote"></p>
+    <ul id="pins" class="key" aria-label="Pins"><li><canvas data-s="live"></canvas> Buoy reporting</li><li><canvas data-s="silent"></canvas> In service, nothing recent</li><li><canvas data-s="retired"></canvas> Retired buoy</li><li><canvas data-s="none"></canvas> Model point only</li></ul>
+    <div class="time"><button id="now" type="button">Now</button><input id="hour" type="range" min="0" max="120" step="3" value="0" aria-label="Forecast time"><output id="when" for="hour"></output></div>
+    <a class="btn wide" href="channel.html">Open the ʻAlenuihāhā Channel page</a>
+    <a class="btn wide" href="northwest.html">Open the Pacific Northwest page</a>
+    <label class="pick">Place <select id="place"></select></label>
+    <details class="fold" id="mapabout"><summary>About this map</summary>
+    <p class="note"><b>Wave travel:</b> each streak moves with the main waves at that spot, thick end first, at the speed their energy travels. Longer streaks are longer-period waves. <span id="speed"></span> The lines follow each long swell back from your chosen place, one dot per day. They show the path, not where it began.</p>
+    <p class="note">Click anywhere in the ocean. At the pins NOAA publishes the full mix of waves; elsewhere the sea is rebuilt from its summary, which is less exact. <span id="run"></span> Buoy list checked <span id="checked"></span>.</p>
+    </details>
+  </section>
+  <section class="seaside" aria-label="The sea at this place">
+    <div class="seabox" id="seabox"><div class="scene"><canvas id="sea" aria-label="Moving 3D view of the sea. Drag to look around."></canvas><span id="look"></span><p id="seamsg" class="msg" hidden></p></div>
+      <div class="over top"><div class="seg" id="views" role="group" aria-label="View"><button data-v="helm" type="button">On deck</button><button data-v="deck" type="button">Near the water</button><button data-v="mast" type="button">Mast height</button><button data-v="above" type="button">Above</button></div>
+        <div class="seg" id="lights" role="group" aria-label="Light"><button data-v="day" type="button">Day</button><button data-v="grey" type="button">Overcast</button><button data-v="dusk" type="button">Dusk</button><button data-v="night" type="button" title="The real stars and moon there, for that night">Night</button><button data-v="clock" type="button">By the clock</button></div><button id="names" type="button" aria-pressed="false" title="Names of stars, planets and constellations" hidden>Sky names</button></div>
+      <div class="over bottom"><div><button id="wind" type="button">Face the wind</button><button id="pause" type="button">Pause</button><button id="sound" type="button" aria-pressed="false">Sound</button><button id="life" type="button" aria-pressed="false" hidden>Life size</button><button id="full" type="button">Full screen</button></div></div>
+      <div id="soundbox" role="group" aria-label="What you hear" hidden><label id="volbox">Volume <input id="vol" type="range" min="0" max="1" step="0.05"></label></div></div>
+    <div class="steer"><label class="pick">Boat <select id="yacht"></select></label>
+      <div id="steer"><label class="dial"><span>Course</span><input id="course" type="range" min="0" max="355" step="5"><output id="courseo"></output></label><p class="note" id="boatnote"></p></div></div>
+    <details class="fold" id="boatmore"><summary>How she meets the waves</summary><p class="note" id="boatnote2"></p></details>
+    <details class="fold" id="soundnote" hidden><summary>What you hear</summary><p class="note"><b>Waves:</b> swell is a low surge, wind waves a wash, and crests break as they turn white. <b>Wind:</b> what you would feel aboard. <b>Boat and rig:</b> water along the hull, the bow meeting waves, wind humming in the wires. <b>Sails:</b> they shake at times: close to the wind, dead downwind, rolling in light air, or in strong gusts. The noise is made up, the timing comes from the sea on screen. Rougher seas are louder, so start low. <b>Headphones</b> places each sound around you and turns it as you look round. <a class="inline" href="guide.html#sound">How it works</a></p></details>
+    <h2 id="title">Loading…</h2>
+    <p id="sub" class="note"></p>
+    <section id="buoybox" class="card" aria-label="The real buoy" hidden><h3 id="buoyhead"></h3><p id="buoytext" class="note"></p>
+      <figure id="buoyfig" hidden><div class="pick"><label for="buoyview">Graph</label><select id="buoyview"><option value="height">Wave height</option><option value="period">Main period</option></select></div><div class="plotbox"><canvas id="buoyplot" class="plot" role="img"></canvas></div><p class="key"><span><i class="ln" style="--c: var(--line)"></i> Model</span><span id="buoykey"><i class="dot" style="--c: var(--w2)"></i> Buoy</span></p><p class="note">Tap or click a time to see that sea.</p></figure>
+      <figure id="buoycam" hidden><figcaption>The sea there, from the buoy's own cameras. Swipe or scroll sideways to look all the way round.</figcaption><div class="strip" tabindex="0" role="group" aria-label="Six photos around the buoy"><img id="buoyshot" alt="" width="2880" height="300"></div><p class="note">Photo: NOAA National Data Buoy Center. The time printed on it is UTC. <span id="camtime"></span> The horizon tilts because the buoy rolls.</p></figure>
+      <p class="note"><a id="buoylink" target="_blank" rel="noopener">This buoy's page at NOAA</a></p></section>
+    <dl id="facts"></dl>
+    <p class="note"><a class="inline" href="#mean">What these numbers mean</a></p>
+    <figure><figcaption><span id="tracewhat">Water height at the boat</span>, last 60 seconds.<span id="marked"></span></figcaption><canvas id="trace" height="110" role="img" aria-label="Line showing the water rising and falling"></canvas></figure>
+    <div class="two">
+      <figure><figcaption>Where the waves come from. Longer waves sit nearer the middle; stronger shading means more energy.</figcaption><div class="rosebox"><canvas id="rose" role="img" aria-label="Wave energy by direction and period. The table lists the same wave groups."></canvas><div id="rtip" class="tip" hidden></div></div></figure>
+      <div><h3>Wave groups</h3><table><thead><tr><th>Height</th><th>Period</th><th>From</th></tr></thead><tbody id="sys"></tbody></table>
+        <p class="note">Heights don't simply add. The total is the square root of the sum of their squares.</p>
+        <a id="apart" class="btn" href="build.html">Take this sea apart</a><p class="note">Opens these groups in the wave builder. Some of the shortest waves are left behind, so the copy is smoother.</p></div>
+    </div>
+    <details class="part"><summary>What these numbers mean</summary><section id="mean" class="mean" aria-label="What these numbers mean" hidden></section></details>
+    <details class="part wide"><summary>Wave by wave</summary><section aria-label="Wave by wave">
+      <div id="sample"></div>
+      <div class="two top">
+        <figure><div class="pick"><label for="histview">Count waves by</label><select id="histview"><option value="height">Height</option><option value="period">Period</option><option value="steep">Steepness</option></select></div><div class="plotbox"><canvas id="hist" class="plot" role="img"></canvas></div><p class="key" id="raykey"><span><i class="ln" style="--c: var(--ink)"></i> Textbook prediction</span></p><p class="note" id="histnote"></p></figure>
+        <figure><p class="pick plain">Energy by period: share of all the wave energy</p><div class="plotbox"><canvas id="energy" class="plot" role="img"></canvas></div><p class="note" id="energynote"></p><p class="note">Energy goes with height squared, so a few long waves can hold more than many small ones. <a class="inline" href="guide.html#energy">How to read this</a></p></figure>
+      </div>
+    </section></details>
+    <details class="part wide"><summary>One forecast, many seas</summary><section id="luck" aria-label="One forecast, many seas">
+        <p class="note">A forecast gives the general height, not the waves you will meet. Play the same numbers forty times and compare the highest wave in each. This is a small Monte Carlo simulation. <a class="inline" href="guide.html#manyseas">What that means</a></p>
+        <button id="luckgo" type="button" disabled>Play 40 seas</button>
+        <figure id="luckbox" hidden><div class="plotbox"><canvas id="luckplot" class="plot" role="img"></canvas></div><p class="note" id="lucknote" role="status"></p><p class="row"><button id="lucktop" type="button">Show the highest</button> <button id="lucklow" type="button">Show the lowest</button></p></figure></section></details>
+    <p class="note" id="real"><b>What is real here:</b> the waves you can see and measure come from NOAA's wave model, at true size and speed. It is one possible sea with those waves, not the exact one out there now. Ripples, foam, sky and light are for looks. <b>The boat</b> is true size and answers the water under her with her own weight and roll rhythm (simplified); slamming is left out. <b>For learning only</b>, not for deciding whether to go.</p>
+  </section>
+</main>
+<script>if (location.hash === "#channel") location.replace("channel.html#typical");</script>
+<script type="module" src="js/explorer.js?v=20261231155655"></script>
+</body>
+</html>

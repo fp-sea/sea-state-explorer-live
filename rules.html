@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, noimageindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="One page of rules of thumb for reading wind and waves, for your phone or printer.">
+  <title>Rules of Thumb · Sea State Explorer</title>
+  <script>(function(){try{if((JSON.parse(localStorage.getItem('prefs')||'{}')||{}).theme==='light')document.documentElement.dataset.theme='light';}catch(e){}})();</script>
+  <!-- One file, no outside fonts or scripts: it has to open with no signal, and print on one side of paper. aboard-sw.js keeps a copy on the phone. Every rule here is in guide.html with its source: change both together. -->
+  <style>
+    :root { --paper: #EFF2F2; --ink: #132A32; --soft: #4C626B; --sea: #0B6C79; --line: #D3DBDE; }
+    :root[data-theme="dark"] { --paper: #0b1a20; --ink: #d6e4e7; --soft: #92abb2; --sea: #3db2c1; --line: #2b424a; color-scheme: dark; }
+    * { box-sizing: border-box; } body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.45 system-ui, sans-serif; }
+    main { max-width: 1040px; margin: 0 auto; padding: 16px 18px 48px; } a { color: var(--sea); } a:focus-visible { outline: 2px solid var(--sea); outline-offset: 2px; }
+    h1 { font-size: 28px; line-height: 1.2; margin: 10px 0 4px; } h2 { font-size: 19px; margin: 0 0 4px; color: var(--sea); } p { margin: 6px 0; } .note { color: var(--soft); font-size: 15px; }
+    .cols { columns: 2 380px; column-gap: 36px; margin-top: 18px; } section { break-inside: avoid; margin: 0 0 22px; }
+    ul, ol { margin: 4px 0; padding-left: 20px; } li { margin: 5px 0; }
+    table { border-collapse: collapse; width: 100%; } td, th { text-align: left; vertical-align: top; padding: 5px 8px 5px 0; border-bottom: 1px solid var(--line); } th { font-size: 15px; color: var(--soft); } td:first-child, .force td:nth-child(2) { white-space: nowrap; }
+    .paper { display: none; }
+    @media print {
+      @page { size: portrait; margin: 9mm 10mm; }
+      :root, :root[data-theme="dark"] { --paper: #fff; --ink: #000; --soft: #333; --sea: #000; --line: #aaa; color-scheme: light; }
+      .screen { display: none; } .paper { display: block; } main { padding: 0; max-width: none; } a { color: inherit; text-decoration: none; }
+      body { font-size: 8.7pt; line-height: 1.26; } h1 { font-size: 15pt; margin: 0; } h2 { font-size: 10.5pt; margin: 0 0 1pt; border-bottom: 1px solid #000; } p { margin: 1.5pt 0; } .note, th { font-size: 8pt; }
+      .cols { columns: 2; column-gap: 7mm; margin-top: 5pt; } section { margin-bottom: 7pt; } ul, ol { padding-left: 12pt; margin: 1pt 0; } li { margin: 1.2pt 0; } td, th { padding: 1.4pt 5pt 1.4pt 0; }
+      .fill td { height: 15pt; } .fill td:first-child { width: 34%; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <p class="screen"><a href="guide.html#sailors">Guide</a></p>
+  <h1>Rules of thumb for the sea</h1>
+  <p class="note">For background, not a forecast. Rough rules for deep, open water unless it says otherwise. The skipper's word comes first.</p>
+  <div class="cols">
+    <section>
+      <h2>Wind, from the water</h2>
+      <table class="force">
+        <tr><th>Force</th><th>Knots</th><th>Look for</th></tr>
+        <tr><td>3</td><td>7–10</td><td>First few whitecaps</td></tr>
+        <tr><td>4</td><td>11–16</td><td>Fairly frequent whitecaps</td></tr>
+        <tr><td>5</td><td>17–21</td><td>Many whitecaps, some spray</td></tr>
+        <tr><td>6</td><td>22–27</td><td>White crests everywhere, spray</td></tr>
+        <tr><td>7</td><td>28–33</td><td>Foam starts to blow in streaks</td></tr>
+        <tr><td>8</td><td>34–40</td><td>Clear streaks, crests blown to spray</td></tr>
+      </table>
+      <ul>
+        <li>Judge by the foam, not the height. Height lags the wind by hours.</li>
+        <li>From low down you see less white than this.</li>
+        <li>Wind against current looks like more wind. Heavy rain hides it.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>How big?</h2>
+      <ul>
+        <li><b>1 wave in 100</b> is over about 1.4 times the forecast height: 8½ ft in a 6 ft sea.</li>
+        <li><b>Twice the forecast height</b> comes three or four times a day.</li>
+        <li><b>Two wave systems:</b> square, add, take the root. 7 ft and 5 ft make 8.6 ft, not 12.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>How steep?</h2>
+      <ul>
+        <li><b>Steep</b> when the period in seconds is no more than the height in feet. Above about 10 ft this overstates it.</li>
+        <li><b>Same height, half the period:</b> four times as steep.</li>
+        <li><b>A new sea is a steep sea.</b> The first hours of strong wind are short and sharp.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>How long, how often?</h2>
+      <ul>
+        <li><b>Length in feet:</b> 5 × period × period. An 8 s wave is about 320 ft.</li>
+        <li><b>Speed in knots:</b> 3 × period. The swell's energy travels at half that.</li>
+        <li><b>Waves in an hour:</b> 3,600 ÷ average period. At 6 s, 600.</li>
+        <li><b>Average period</b> is often about 0.7 of the main one in the forecast, less for long swell.</li>
+        <li><b>Under way</b> you time how often you meet waves: quicker going into them, slower running.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Current and shallow water</h2>
+      <ul>
+        <li><b>Current against the waves</b> makes them higher and shorter. 2 kt against a 6 s sea: about a third higher, nearly three-quarters steeper.</li>
+        <li><b>Long, low swell is the one to watch</b> at an entrance. It can break heavily where offshore you hardly noticed it.</li>
+        <li><b>Waves break</b> in water about 1.3 times the breaker's height. Bigger ones break further out.</li>
+        <li><b>Watch an entrance for 20 minutes</b> before you decide. Lulls can last that long.</li>
+        <li><b>Stay off headlands.</b> Waves, wind and current can all be stronger there.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>What has changed?</h2>
+      <table>
+        <tr><td>Crests closer, same wind</td><td>Current against you, or shoaling</td></tr>
+        <tr><td>More white, new streaks</td><td>Wind is up; height will follow</td></tr>
+        <tr><td>New, longer swell</td><td>Distant weather</td></tr>
+        <tr><td>Lumpy sea, light wind</td><td>More wind nearby, or current</td></tr>
+        <tr><td>Calmer by an island</td><td>Shelter. It ends at the point</td></tr>
+        <tr><td>A quiet spell</td><td>Perhaps only a lull</td></tr>
+      </table>
+    </section>
+    <section>
+      <h2>Squalls</h2>
+      <ul>
+        <li><b>Coming to you:</b> its bearing stays the same while it grows.</li>
+        <li><b>Wind in it:</b> tall dark cloud, slanting rain, whitecaps beneath.</li>
+        <li><b>Cool air</b> can arrive a mile or two ahead of the cloud. Shorten sail before that.</li>
+        <li><b>Double the wind, four times the push.</b></li>
+        <li><b>Trade-wind squalls near Hawaiʻi:</b> often 13 kt to 20 kt with gusts near 26, for about 20 minutes. Most common from 3 to 8 am. Some are much stronger.</li>
+        <li><b>Lightning:</b> expect worse. Life jackets on, below if you can, hands off metal.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Night</h2>
+      <ul>
+        <li><b>At dusk,</b> write down wind, waves and how she moves. Later, ask what has changed.</li>
+        <li><b>Eyes:</b> 30 to 40 minutes to adapt. Dim red light. Look a little to one side.</li>
+        <li><b>You may judge the wind too low</b> in the dark.</li>
+        <li><b>Stars going out to windward:</b> a tall cloud. <b>Steady roar from one side:</b> surf. Check the chart and depth.</li>
+        <li><b>Half moon:</b> a tenth of a full moon's light. First quarter sets about midnight; last quarter rises about then.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Before you leave</h2>
+      <ol>
+        <li>What is each wave system: height, period, direction?</li>
+        <li>Is any period close to its height in feet?</li>
+        <li>Will the wind rise, turn or drop while we're out?</li>
+        <li>Where and when does current run against the waves?</li>
+        <li>Where do we leave shelter, and are we reefed before it?</li>
+        <li>Which way will the seas meet us, out and back?</li>
+        <li>Swell at the entrance when we arrive? Dark?</li>
+        <li>Where can we turn back, and by what time do we decide?</li>
+        <li>Do the nearest buoys agree with the forecast?</li>
+      </ol>
+    </section>
+    <section class="paper fill">
+      <h2>Fill in</h2>
+      <table>
+        <tr><td>First reef at</td><td></td></tr>
+        <tr><td>Second reef at</td><td></td></tr>
+        <tr><td>In a squall we</td><td></td></tr>
+        <tr><td>Turn back by, or if</td><td></td></tr>
+        <tr><td>Wake the skipper if</td><td></td></tr>
+        <tr><td>At dusk: wind</td><td></td></tr>
+        <tr><td>At dusk: sea, swell</td><td></td></tr>
+      </table>
+    </section>
+  </div>
+  <p class="note">Every rule is in the <a href="guide.html#sailors">Sea State Explorer guide</a>, with its source and its limits. Some are measured, some are sailors' experience, some are ours. The guide says which.</p>
+  <p class="note screen" id="kept">To use it with no signal: add this page to your home screen, open it from there once, then test it in airplane mode. It also prints on one side of paper, with lines to fill in.</p>
+</main>
+<script>
+  const kept = document.getElementById("kept"), noCopy = () => { kept.textContent = "No copy is saved on this device, so this page needs a signal. Try another browser, or print it."; };
+  if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("aboard-sw.js").then(() => navigator.serviceWorker.ready).then(() => caches.match(location.href.split(/[?#]/)[0])).then((r) => { if (r) kept.textContent = "A copy is now kept on this device. Add this page to your home screen, open it from there once, then test it in airplane mode. It also prints on one side of paper, with lines to fill in."; }).catch(noCopy); else noCopy();
+</script>
+</body>
+</html>

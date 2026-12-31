@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, noimageindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ʻAlenuihāhā Channel · Sea State Explorer</title>
+  <meta name="description" content="Waves, wind and current in the ʻAlenuihāhā Channel: a 5-day map, nearby buoys, and 15 years of past seas.">
+  <script>(function(){try{var p=JSON.parse(localStorage.getItem('prefs')||'{}')||{};if(p.theme==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="explorer.css?v=20261231155655">
+</head>
+<body class="chan">
+<nav class="site" aria-label="Pages"><a href="index.html">Map</a><a href="channel.html" aria-current=page>ʻAlenuihāhā</a><a href="northwest.html" title="Pacific Northwest">PNW</a><a href="seas.html">Real seas</a><a href="build.html">Builder</a><a href="lessons.html">Lessons</a><a href="practice.html">Practice</a><a href="guide.html">Guide</a></nav>
+<header>
+  <h1>ʻAlenuihāhā Channel</h1>
+  <div class="set"><a class="btn" href="#past">Past seas</a><button id="units" type="button">Show metres</button><button id="theme" type="button">Light theme</button></div>
+</header>
+<main>
+  <section class="mapside" aria-label="Channel map">
+    <div class="mapbox"><canvas id="map" tabindex="0" role="img" aria-label="Map of the ʻAlenuihāhā Channel between Maui and Hawaiʻi. The buoy list below works without the map."></canvas><canvas id="flow" aria-hidden="true"></canvas>
+      <div class="zoom"><button id="zin" type="button" aria-label="Zoom in">+</button><button id="zout" type="button" aria-label="Zoom out">−</button></div>
+      <div id="tip" class="tip" hidden></div><p id="mapmsg" class="msg" role="status">Loading the channel…</p></div>
+    <div class="pick"><label for="layer">Show</label><select id="layer"><option value="h">Wave height</option><option value="sh">Swell only</option><option value="lh">Wind waves only</option><option value="p">Main period</option><option value="wind">Wind</option><option value="current">Current</option></select></div>
+    <div class="pick"><label for="windm">Wind from</label><select id="windm"><option value="rrfs">NOAA RRFS, 3 km, with gusts</option><option value="wrf">University of Hawaiʻi, 6 km</option></select></div>
+    <div class="legend"><span id="lname"></span><canvas id="ramp" height="10" aria-hidden="true"></canvas><div id="ticks"></div></div>
+    <div class="time"><button id="now" type="button">Now</button><input id="hour" type="range" min="0" max="120" step="3" value="0" aria-label="Time, five days from the start date"><output id="when" for="hour"></output></div>
+    <label class="pick">Start from <input id="date" type="date" min="2011-06-22"></label>
+    <details class="fold" id="mapabout"><summary>About this map</summary><p class="note" id="lnote"></p></details>
+    <details class="fold" id="buoylist"><summary>Buoys around the channel</summary>
+    <div class="scroll"><table id="buoys"><thead><tr><th>Buoy</th><th>Height</th><th>Period</th><th>From</th><th>Read</th></tr></thead><tbody></tbody></table></div>
+    <p class="note">Choose one to compare it with NOAA's forecast. No buoy sits in the channel itself today; the last one there, 51005, stopped in 1988.</p>
+    </details>
+    <section id="buoybox" class="card" aria-label="The real buoy" hidden><h3 id="buoyhead"></h3><p id="buoytext" class="note"></p>
+      <figure id="buoyfig" hidden><div class="pick"><label for="buoyview">Graph</label><select id="buoyview"><option value="height">Wave height</option><option value="period">Main period</option></select></div><div class="plotbox"><canvas id="buoyplot" class="plot" role="img"></canvas></div><p class="key"><span><i class="ln" style="--c: var(--line)"></i> NOAA model</span><span id="buoykey"><i class="dot" style="--c: var(--w2)"></i> Buoy</span></p></figure>
+      <figure id="buoycam" hidden><figcaption>The sea there, from the buoy's own cameras. Swipe or scroll sideways to look all the way round.</figcaption><div class="strip" tabindex="0" role="group" aria-label="Six photos around the buoy"><img id="buoyshot" alt="" width="2880" height="300"></div><p class="note">Photo: NOAA National Data Buoy Center. The time printed on it is UTC. <span id="camtime"></span> The horizon tilts because the buoy rolls.</p></figure>
+      <p class="note"><a id="buoylink" target="_blank" rel="noopener">This buoy's page at NOAA</a></p></section>
+  </section>
+  <section class="seaside" aria-label="The sea at this place">
+    <div class="seabox" id="seabox"><div class="scene"><canvas id="sea" aria-label="Moving 3D view of the sea. Drag to look around."></canvas><span id="look"></span><p id="seamsg" class="msg" hidden></p></div>
+      <div class="over top"><div class="seg" id="views" role="group" aria-label="View"><button data-v="helm" type="button">On deck</button><button data-v="deck" type="button">Near the water</button><button data-v="mast" type="button">Mast height</button><button data-v="above" type="button">Above</button></div>
+        <div class="seg" id="lights" role="group" aria-label="Light"><button data-v="day" type="button">Day</button><button data-v="grey" type="button">Overcast</button><button data-v="dusk" type="button">Dusk</button><button data-v="night" type="button" title="The real stars and moon there, for that night">Night</button><button data-v="clock" type="button">By the clock</button></div><button id="names" type="button" aria-pressed="false" title="Names of stars, planets and constellations" hidden>Sky names</button><button id="squall" type="button" hidden>Send a squall</button></div>
+      <div class="over bottom"><div><button id="wind" type="button">Face the wind</button><button id="pause" type="button">Pause</button><button id="sound" type="button" aria-pressed="false">Sound</button><button id="life" type="button" aria-pressed="false" hidden>Life size</button><button id="full" type="button">Full screen</button></div></div>
+      <div id="soundbox" role="group" aria-label="What you hear" hidden><label id="volbox">Volume <input id="vol" type="range" min="0" max="1" step="0.05"></label></div></div>
+    <p class="note" id="squallnote" hidden></p>
+    <div class="steer"><label class="pick">Boat <select id="yacht"></select></label>
+      <div id="steer"><label class="dial"><span>Course</span><input id="course" type="range" min="0" max="355" step="5"><output id="courseo"></output></label><p class="note" id="boatnote"></p></div></div>
+    <details class="fold" id="boatmore"><summary>How she meets the waves</summary><p class="note" id="boatnote2"></p></details>
+    <details class="fold" id="sight"><summary>Land and lights in sight</summary><p class="note" id="lightnote" hidden></p><p class="note" id="landnote" hidden></p></details>
+    <details class="fold" id="soundnote" hidden><summary>What you hear</summary><p class="note"><b>Waves:</b> swell is a low surge, wind waves a wash, and crests break as they turn white. <b>Wind:</b> what you would feel aboard. <b>Boat and rig:</b> water along the hull, the bow meeting waves, wind humming in the wires. <b>Sails:</b> they shake at times: close to the wind, dead downwind, rolling in light air, or in strong gusts. The noise is made up, the timing comes from the sea on screen. Rougher seas are louder, so start low. <b>Headphones</b> places each sound around you and turns it as you look round. <a class="inline" href="guide.html#sound">How it works</a></p></details>
+    <div class="pick"><label for="source">Sea shown</label><select id="source"><option value="map">The place and time on the map</option><option value="cross">A crossing, hour by hour</option><option value="typical">A typical trade-wind sea, by wind speed</option></select></div>
+    <label class="check" id="curbox"><input type="checkbox" id="usecur"> Add the current to the waves</label><p class="note" id="curnote" hidden></p>
+    <h2 id="title">Loading…</h2>
+    <p id="sub" class="note"></p>
+    <div id="crossbox" hidden>
+      <div class="pick"><label for="route">Route</label><select id="route"><option value="round">Across the channel and back</option><option value="north">Kohala coast to southeast Maui</option><option value="south">Southeast Maui to the Kohala coast</option></select></div>
+      <div class="pick"><label for="reefby">Reef for</label><select id="reefby"><option value="wind">The average wind</option><option value="gusts">The gusts</option></select></div>
+      <div class="time"><button id="cplay" type="button">Play the crossing</button><input id="cstep" type="range" min="0" max="1" step="1" value="0" aria-label="Time along the crossing"><output id="cat" for="cstep"></output></div>
+      <p id="csum" role="status"></p>
+      <div class="scroll"><table id="clegs" hidden><thead><tr><th></th><th>Distance</th><th>Hours</th><th>Average speed</th><th>Highest waves</th><th>Strongest wind</th><th>Wind off the bow</th></tr></thead><tbody></tbody></table></div>
+      <figure><div class="plotbox"><canvas id="cplot" class="plot" role="img"></canvas></div><p class="key"><span><i class="ln" style="--c: var(--ink)"></i> Wave height</span></p></figure>
+      <figure><div class="plotbox"><canvas id="cwplot" class="plot" role="img"></canvas></div><p class="key"><span><i class="ln" style="--c: var(--w2)"></i> Wind</span><span id="gustkey"><i class="ln thin" style="--c: var(--w2)"></i> Gusts</span><span><i class="ln" style="--c: var(--w3)"></i> Boat speed over the ground</span></p></figure>
+      <div id="pointbox" hidden>
+        <h3 class="gap">Rounding ʻUpolu Point</h3>
+        <div id="pointsay"></div>
+        <figure><div class="plotbox"><canvas id="pwplot" class="plot" role="img"></canvas></div><p class="key"><span><i class="ln" style="--c: var(--w2)"></i> Wind</span><span id="homekey">Dashed: coming home</span></p></figure>
+        <figure><div class="plotbox"><canvas id="phplot" class="plot" role="img"></canvas></div><p class="key"><span><i class="ln" style="--c: var(--ink)"></i> Wave height</span><span id="homekey2">Dashed: coming home</span></p></figure>
+        <p id="pointnow" class="note" role="status"></p>
+        <p class="note">Miles along her line, about 4½ miles west of the point. The models see about 1.5 miles at a time for NOAA's wind and 3 for the waves, so real edges can be sharper. Against two stations on the Kohala shore, the wind forecast ran about 3 kt too strong, and it gave strong wind there far too often. <a href="guide.html#upolu">More in the guide</a>.</p>
+      </div>
+      <button id="surego" type="button">How sure is the forecast?</button>
+      <p id="sure" class="note" role="status">Compares this trip across more NOAA forecasts, each started a little differently: 30 for the waves, 5 more for the wind. Loads up to 25 MB.</p>
+      <p id="cslip" class="note"></p>
+      <p id="cdist" class="note"></p>
+      <details><summary>Hour by hour</summary><div class="wrap scroll"><table id="ctable"><thead><tr><th>Time</th><th>Distance</th><th>Waves</th><th>Wind, gusts</th><th>Off the bow</th><th>Sails</th><th>Polar speed</th><th>In these waves</th><th>Current</th><th>Leeway</th><th>Steer: compass (true)</th><th>Over the ground</th></tr></thead><tbody></tbody></table></div></details>
+      <h3 class="gap">Leaving at other times</h3>
+      <p class="note" id="leavenote">The same trip every 3 hours for the next 2 days, worked out side by side. Loads about 10 MB of forecast.</p>
+      <button id="leavego" type="button">Compare leaving times</button>
+      <div class="scroll"><table id="leaves" hidden><thead></thead><tbody></tbody></table></div>
+      <div id="lsurebox" hidden><button id="lsurego" type="button">How sure is the wind at each time?</button><p class="note" id="lsure">Sails every trip again through five more wind forecasts from NOAA's RRFS. Loads 40 to 50 MB, so best on Wi-Fi.</p></div>
+      <div id="lwavebox" hidden><button id="lwavego" type="button">How sure are the waves at each time?</button><p class="note" id="lwave">Compares 30 NOAA wave forecasts, each started a little differently. Loads up to 20 MB.</p></div>
+    </div>
+    <div id="chanbox" class="time" hidden><label for="cwind">Wind at the buoy</label><input id="cwind" type="range" min="8" max="15" step="1" value="11"><output id="cwhen" for="cwind"></output><figure class="full"><figcaption>What buoy 51005 measured in mid-channel: middle height at each wind, and the range that held 8 hours in 10</figcaption><div class="plotbox"><canvas id="chanplot" class="plot" role="img"></canvas></div></figure></div>
+    <figure id="aheadfig"><figcaption>Five days here, from the start date. Click a time to see that sea. When the wind drops, the model can start counting the old wind waves as swell, so those two lines may swap.</figcaption><div class="plotbox"><canvas id="ahead" class="plot" role="img"></canvas></div><p class="key"><span><i class="ln" style="--c: var(--ink)"></i> All waves</span><span><i class="ln" style="--c: var(--w1)"></i> Swell</span><span><i class="ln" style="--c: var(--w2)"></i> Wind waves</span></p></figure>
+    <dl id="facts"></dl>
+    <p class="note"><a class="inline" href="#mean">What these numbers mean</a></p>
+    <figure><figcaption><span id="tracewhat">Water height at the boat</span>, last 60 seconds.<span id="marked"></span></figcaption><canvas id="trace" height="110" role="img" aria-label="Line showing the water rising and falling"></canvas></figure>
+    <div class="two">
+      <figure><figcaption>Where the waves come from. Longer waves sit nearer the middle; stronger shading means more energy.</figcaption><div class="rosebox"><canvas id="rose" role="img" aria-label="Wave energy by direction and period. The table lists the same wave groups."></canvas><div id="rtip" class="tip" hidden></div></div></figure>
+      <div><h3>Wave groups</h3><table><thead><tr><th>Height</th><th>Period</th><th>From</th></tr></thead><tbody id="sys"></tbody></table><a id="apart" class="btn" href="build.html">Take this sea apart</a></div>
+    </div>
+    <details class="part"><summary>What these numbers mean</summary><section id="mean" class="mean" aria-label="What these numbers mean" hidden></section></details>
+    <details class="part wide"><summary>Wave by wave</summary><section aria-label="Wave by wave">
+      <div id="sample"></div>
+      <div class="two top">
+        <figure><div class="pick"><label for="histview">Count waves by</label><select id="histview"><option value="height">Height</option><option value="period">Period</option><option value="steep">Steepness</option></select></div><div class="plotbox"><canvas id="hist" class="plot" role="img"></canvas></div><p class="key" id="raykey"><span><i class="ln" style="--c: var(--ink)"></i> Textbook prediction</span></p><p class="note" id="histnote"></p></figure>
+        <figure><p class="pick plain">Energy by period: share of all the wave energy</p><div class="plotbox"><canvas id="energy" class="plot" role="img"></canvas></div><p class="note" id="energynote"></p><p class="note">Energy goes with height squared, so a few long waves can hold more than many small ones. <a class="inline" href="guide.html#energy">How to read this</a></p></figure>
+      </div>
+    </section></details>
+    <details class="part wide"><summary>One forecast, many seas</summary><section id="luck" aria-label="One forecast, many seas">
+        <p class="note">A forecast gives the general height, not the waves you will meet. Play the same numbers forty times and compare the highest wave in each. This is a small Monte Carlo simulation. <a class="inline" href="guide.html#manyseas">What that means</a></p>
+        <button id="luckgo" type="button" disabled>Play 40 seas</button>
+        <figure id="luckbox" hidden><div class="plotbox"><canvas id="luckplot" class="plot" role="img"></canvas></div><p class="note" id="lucknote" role="status"></p><p class="row"><button id="lucktop" type="button">Show the highest</button> <button id="lucklow" type="button">Show the lowest</button></p></figure></section></details>
+    <p class="note" id="real"></p>
+  </section>
+</main>
+<section class="past" id="past" aria-label="Past seas">
+  <details class="part wide"><summary>Past seas</summary>
+  <div class="picks"><label class="pick">Record <select id="rec"></select></label><label class="pick">Measure <select id="meas"></select></label><label class="pick">Month <select id="mon"></select></label>
+    <div class="pick"><label for="pday">Day</label><input id="pday" type="date"><button id="dprev" type="button" aria-label="Day before">‹</button><button id="dnext" type="button" aria-label="Day after">›</button></div></div>
+  <div><button id="see3d" type="button" disabled>See this in 3D</button> <button id="rough3d" type="button" hidden>See a rough one in 3D</button><p class="note" id="see3dnote"></p></div>
+  <section id="daybox" class="card" aria-label="The chosen day" hidden><h3 id="dayhead"></h3><p id="daytext" role="status"></p><p class="row"><button id="dayoff" type="button">Clear the day</button></p></section>
+  <p class="note" id="recnote"></p>
+  <dl id="pastfacts"></dl>
+  <figure><figcaption>Every day on record: one row per year. <span id="calhint"></span></figcaption><div class="plotbox"><canvas id="cal" class="plot" role="img"></canvas></div><div class="legend"><span id="calname"></span><canvas id="calramp" height="10" aria-hidden="true"></canvas><div id="calticks"></div></div></figure>
+  <div class="two top">
+    <figure><figcaption>Through the year: the middle value, and the range that holds 8 readings in 10</figcaption><div class="plotbox"><canvas id="year" class="plot" role="img"></canvas></div></figure>
+    <figure><figcaption>How often it was above each value</figcaption><div class="plotbox"><canvas id="often" class="plot" role="img"></canvas></div><p class="key"><span><i class="ln" style="--c: var(--w2)"></i> <span id="oftenkey"></span></span><span id="allkey"><i class="ln" style="--c: var(--line)"></i> All year</span></p></figure>
+    <figure><figcaption>If you had left at any moment, how often did the waves stay this low?</figcaption>
+      <div class="dials"><label class="dial"><span>Under</span><input id="limit" type="range" min="3" max="15" step="1" value="8"><output id="limito"></output></label><label class="dial"><span>For</span><input id="span" type="range" min="3" max="48" step="3" value="12"><output id="spano"></output></label></div>
+      <div class="plotbox"><canvas id="calm" class="plot" role="img"></canvas></div><p class="note">What happened in past years. It says nothing about any one day ahead.</p></figure>
+    <figure id="dirfig"><figcaption>Where the main waves came from</figcaption><div class="plotbox"><canvas id="dirs" class="plot" role="img"></canvas></div></figure>
+  </div>
+  <details><summary>The numbers, month by month</summary><div class="scroll"><table id="table"><thead></thead><tbody></tbody></table></div></details>
+  </details>
+  <details class="part wide"><summary>The channel against the open ocean</summary><section id="outside" aria-label="The channel against the open ocean">
+    <p id="osum"></p>
+    <p class="note">Buoy 51005 in mid-channel and buoy 51004, 278 nm to the southeast, hour by hour from December 1985 to July 1988. Only hours when both had wind from 30° to 110°. <a class="inline" href="guide.html#outside">What it shows, and what it can't</a></p>
+    <div class="two top">
+      <figure><div class="pick"><label for="omeas">Compare</label><select id="omeas"></select></div><div class="plotbox"><canvas id="oplot" class="plot" role="img"></canvas></div><p class="key"><span><i class="ln" style="--c: var(--w2)"></i> Channel, 51005</span><span><i class="ln" style="--c: var(--line)"></i> Open ocean, 51004</span></p><p class="note">Middle value for each month; for steepness, the share of hours. No hours in common in February. November to April rest on only one or two years.</p></figure>
+      <figure><figcaption>Where the wave energy came from at buoy 51000, northeast of the channel, when the trades blew there, 2009 to 2025</figcaption><div class="plotbox"><canvas id="oshare" class="plot" role="img"></canvas></div><p class="key"><span><i class="ln" style="--c: var(--w1)"></i> Trade side, 30° to 120°</span><span><i class="ln" style="--c: var(--w3)"></i> North and west</span><span><i class="ln" style="--c: var(--w4)"></i> South</span></p></figure>
+    </div>
+    <details><summary>The numbers, month by month</summary><p class="note">Two numbers: channel, then 51004. The last three columns are 51000, in other years. Its heights from two sides don't add up to the whole: the squares do.</p><div class="scroll"><table id="otab"></table></div></details>
+  </section></details>
+</section>
+<script type="module" src="js/chanpage.js?v=20261231155655"></script>
+</body>
+</html>
